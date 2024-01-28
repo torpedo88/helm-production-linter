@@ -1,0 +1,55 @@
+rules:
+  - id: probes-defined
+    name: "Liveness and Readiness Probes"
+    description: "All containers must define liveness and readiness probes"
+    severity: error
+    resource_types: ["Deployment", "StatefulSet", "DaemonSet"]
+    check: probes_defined
+
+  - id: resource-limits
+    name: "Resource Requests and Limits"
+    description: "All containers must define CPU and memory requests and limits"
+    severity: error
+    resource_types: ["Deployment", "StatefulSet", "DaemonSet"]
+    check: resource_limits
+
+  - id: security-context
+    name: "Security Context"
+    description: "Pods and containers should define securityContext"
+    severity: warning
+    resource_types: ["Deployment", "StatefulSet", "DaemonSet"]
+    check: security_context
+
+  - id: no-latest-tag
+    name: "No Latest Image Tag"
+    description: "Container images must not use the 'latest' tag or omit the tag"
+    severity: error
+    resource_types: ["Deployment", "StatefulSet", "DaemonSet"]
+    check: no_latest_tag
+
+  - id: hpa-exists
+    name: "HPA Defined"
+    description: "Deployments should have a HorizontalPodAutoscaler"
+    severity: warning
+    resource_types: ["Deployment"]
+    check: hpa_exists
+
+  - id: pdb-exists
+    name: "PDB Defined"
+    description: "Deployments and StatefulSets should have a PodDisruptionBudget"
+    severity: warning
+    resource_types: ["Deployment", "StatefulSet"]
+    check: pdb_exists
+
+  - id: anti-affinity
+    name: "Pod Anti-Affinity"
+    description: "Workloads should configure podAntiAffinity for high availability"
+    severity: info
+    resource_types: ["Deployment", "StatefulSet", "DaemonSet"]
+    check: anti_affinity
+
+  - id: namespace-defined
+    name: "Namespace Defined"
+    description: "Resources should not target the default namespace"
+    severity: warning
+    check: namespace_defined
