@@ -1,0 +1,36 @@
+name: Helm Production Lint
+
+on:
+  pull_request:
+    paths:
+      - "charts/**"
+      - "helm/**"
+      - "*.yaml"
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install helm-production-linter
+        run: pip install -e .
+
+      - name: Install Helm
+        uses: azure/setup-helm@v4
+
+      - name: Render and lint chart
+        run: |
+          helm template my-release ./charts/my-chart > rendered.yaml
+          helm-lint lint --chart-path rendered.yaml --output-format junit > lint-results.xml
+
+      - name: Publish lint results
+        uses: mikepenz/action-junit-report@v4
+        if: always()
+        with:
+          report_paths: lint-results.xml
+          check_name: "Helm Production Readiness"
